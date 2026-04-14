@@ -1,0 +1,11 @@
+version: "3.9"  # Specify the Docker Compose file format version. Different versions support different Compose features and syntax.
+
+services:
+  streamlit:
+    build: .  # Build the image from the current directory
+    ports:
+      - "8501:8501"  # Map port 8501 on the host to port 8501 in the container
+    volumes:
+      - .:/app  # Mount the current folder into /app inside the container
+    environment:
+      - PYTHONUNBUFFERED=1  # Prevent Python from buffering stdout/stderr for real-time logs
